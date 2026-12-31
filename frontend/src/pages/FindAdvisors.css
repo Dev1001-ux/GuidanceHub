@@ -1,0 +1,146 @@
+
+.find-advisors-page {
+  padding: 30px;
+  color: #ffffff;
+  min-height: 100vh;
+  background: #1E2025;
+}
+
+/* Header */
+
+.find-advisors-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.find-advisors-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.find-advisors-header p {
+  color: #92A4B1;
+  font-size: 14px;
+}
+
+/* Search Bar */
+
+.advisor-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #29343D;
+  border: 1px solid #3C5665;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.advisor-search svg {
+  color: #92A4B1;
+}
+
+.advisor-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  width: 100%;
+  font-size: 14px;
+}
+
+.advisor-search input::placeholder {
+  color: #92A4B1;
+}
+
+/* Advisor Grid */
+
+.advisors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Advisor Card */
+
+.advisor-card {
+  background: #29343D;
+  border: 1px solid #3C5665;
+  border-radius: 14px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.advisor-card:hover {
+  transform: translateY(-5px);
+  border-color: #5A7480;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.advisor-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.advisor-card p {
+  color: #92A4B1;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* View Profile Button */
+
+.advisor-card button {
+  background: #3C5665;
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.advisor-card button:hover {
+  background: #5A7480;
+}
+
+/* Loading and Empty States */
+
+.find-advisors-page > p {
+  color: #92A4B1;
+  font-size: 15px;
+  margin-top: 25px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1024px) {
+  .advisors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .find-advisors-page {
+    padding: 20px 15px;
+  }
+
+  .find-advisors-header h1 {
+    font-size: 23px;
+  }
+
+  .advisors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .advisor-search {
+    max-width: 100%;
+  }
+}

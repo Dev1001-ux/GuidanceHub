@@ -1,0 +1,113 @@
+
+.incoming-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.incoming-call-popup {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 28px;
+  text-align: center;
+  color: #f1f5f9;
+  background: #1e2025;
+  border: 1px solid #3c5665;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.45);
+}
+
+.incoming-call-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #3c5665;
+  border-radius: 50%;
+}
+
+.incoming-call-label {
+  margin-bottom: 10px;
+  color: #92a4b1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.incoming-call-popup h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+
+.incoming-call-description {
+  margin-bottom: 25px;
+  color: #aab5bf;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.incoming-call-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.incoming-call-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.incoming-call-actions button:hover {
+  opacity: 0.85;
+}
+
+.incoming-reject-button {
+  background: #b83232;
+}
+
+.incoming-accept-button {
+  background: #26834a;
+}
+
+.incoming-call-error {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 18px;
+  color: white;
+  background: #8b3030;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.incoming-call-error button {
+  padding: 0;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}

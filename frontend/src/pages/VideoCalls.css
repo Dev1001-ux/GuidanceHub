@@ -1,0 +1,184 @@
+
+.video-calls-page {
+  padding: 28px;
+  color: #e8edf2;
+}
+
+.video-calls-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.video-calls-eyebrow {
+  color: #92a4b1;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.video-calls-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.video-calls-header p {
+  color: #92a4b1;
+}
+
+.video-call-error {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: #472b31;
+  color: #ffb8bd;
+}
+
+.video-call-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.video-appointment-list,
+.video-call-room {
+  background: #29343d;
+  border: 1px solid #3c5665;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.video-appointment-list h2 {
+  font-size: 17px;
+  margin: 0 0 16px;
+}
+
+.video-appointment {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #3c5665;
+  border-radius: 9px;
+  color: #e8edf2;
+  background: #1e2025;
+  cursor: pointer;
+}
+
+.video-appointment span {
+  font-size: 12px;
+  color: #92a4b1;
+}
+
+.video-appointment.selected {
+  border-color: #92a4b1;
+  background: #3c5665;
+}
+
+.video-call-status {
+  color: #92a4b1;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.video-call-videos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.video-screen {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1e2025;
+  border: 1px solid #3c5665;
+}
+
+.video-screen video {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+.video-screen span {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #1e2025cc;
+  color: #e8edf2;
+  font-size: 12px;
+}
+
+.video-screen.local {
+  max-width: 100%;
+}
+
+.start-video-call,
+.video-call-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  cursor: pointer;
+  color: #fff;
+  background: #3c5665;
+}
+
+.start-video-call {
+  display: flex;
+  margin: 22px auto 0;
+}
+
+.start-video-call:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.video-call-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.video-call-controls button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.video-call-controls .end-call-button {
+  background: #b83242;
+}
+
+@media (max-width: 900px) {
+  .video-call-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-calls-page {
+    padding: 16px;
+  }
+
+  .video-call-videos {
+    grid-template-columns: 1fr;
+  }
+
+  .video-screen,
+  .video-screen video {
+    min-height: 220px;
+  }
+}

@@ -1,0 +1,619 @@
+
+/* ================================
+   ADVISOR DASHBOARD
+================================ */
+
+.advisor-dashboard {
+  padding: 30px;
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+.advisor-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 60vh;
+  color: #b9d1df;
+}
+
+.spin {
+  animation: advisor-spin 1s linear infinite;
+}
+
+@keyframes advisor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.advisor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(120deg, #29343d, #3c5665);
+  padding: 35px;
+  border-radius: 16px;
+  margin-bottom: 28px;
+  border: 1px solid #506c7b;
+}
+
+.advisor-label {
+  color: #b9d1df;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.advisor-header h1 {
+  margin: 12px 0;
+  font-size: 30px;
+}
+
+.advisor-header p {
+  color: #d1dce3;
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.advisor-header-icon {
+  width: 85px;
+  height: 85px;
+  border-radius: 18px;
+  background: #ffffff16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4e4ed;
+  flex-shrink: 0;
+}
+
+/* ================================
+   SUCCESS AND ERROR MESSAGES
+================================ */
+
+.advisor-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.success-message {
+  color: #86efac;
+  background: #14532d35;
+  border: 1px solid #22c55e55;
+}
+
+.error-message {
+  color: #fca5a5;
+  background: #7f1d1d35;
+  border: 1px solid #ef444455;
+}
+
+/* ================================
+   STATISTICS
+================================ */
+
+.advisor-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.advisor-stat-card {
+  background: #29343d;
+  border: 1px solid #3c5665;
+  padding: 22px;
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.advisor-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #92a4b1;
+}
+
+.advisor-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.advisor-stat-icon {
+  width: 44px;
+  height: 44px;
+  background: #3c5665;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4e4ed;
+}
+
+.advisor-stat-arrow {
+  color: #92a4b1;
+}
+
+.advisor-stat-card h2 {
+  margin: 20px 0 5px;
+  font-size: 28px;
+}
+
+.advisor-stat-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.advisor-stat-card p {
+  color: #92a4b1;
+  font-size: 12px;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+/* ================================
+   DASHBOARD GRID
+================================ */
+
+.advisor-main-grid,
+.advisor-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.advisor-panel {
+  background: #29343d;
+  border: 1px solid #3c5665;
+  padding: 24px;
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.advisor-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  color: #b9d1df;
+  margin-bottom: 20px;
+}
+
+.advisor-panel-heading h2 {
+  color: #f1f5f9;
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.advisor-panel-heading p {
+  color: #92a4b1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ================================
+   EMPTY STATES
+================================ */
+
+.advisor-empty-state {
+  text-align: center;
+  padding: 35px 20px;
+  color: #92a4b1;
+}
+
+.advisor-empty-icon {
+  width: 62px;
+  height: 62px;
+  background: #3c5665;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: #d4e4ed;
+}
+
+.advisor-empty-state h3 {
+  color: #e2e8f0;
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.advisor-empty-state p {
+  max-width: 340px;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ================================
+   APPOINTMENT LIST
+================================ */
+
+.advisor-appointment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.advisor-appointment-card,
+.advisor-session-card {
+  background: #1e2025;
+  border: 1px solid #3c5665;
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color 0.2s;
+  min-width: 0;
+}
+
+.advisor-appointment-card:hover,
+.advisor-session-card:hover {
+  border-color: #92a4b1;
+}
+
+/* Student information */
+
+.appointment-student {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.student-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5a7480, #3c5665);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.appointment-student h3 {
+  color: #f1f5f9;
+  font-size: 15px;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.appointment-student p {
+  color: #92a4b1;
+  font-size: 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Appointment information */
+
+.appointment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 14px 0;
+  border-top: 1px solid #3c5665;
+  border-bottom: 1px solid #3c5665;
+}
+
+.appointment-info p {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #b9d1df;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.appointment-info svg {
+  flex-shrink: 0;
+  color: #92a4b1;
+}
+
+/* Student notes */
+
+.appointment-notes {
+  margin: 14px 0;
+  padding: 12px;
+  background: #29343d;
+  border-radius: 8px;
+  border-left: 3px solid #5a7480;
+}
+
+.appointment-notes strong {
+  font-size: 12px;
+  color: #b9d1df;
+}
+
+.appointment-notes p {
+  color: #d1dce3;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   ACCEPT AND REJECT BUTTONS
+================================ */
+
+.appointment-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.appointment-actions button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.accept-btn {
+  background: #166534;
+  color: #dcfce7;
+  border-color: #22c55e55 !important;
+}
+
+.accept-btn:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.reject-btn {
+  background: #7f1d1d;
+  color: #fee2e2;
+  border-color: #ef444455 !important;
+}
+
+.reject-btn:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.appointment-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ================================
+   APPROVED SESSION
+================================ */
+
+.appointment-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.appointment-status.approved {
+  color: #86efac;
+  background: #14532d55;
+  border: 1px solid #22c55e55;
+}
+
+/* ================================
+   STUDENT MANAGEMENT
+================================ */
+
+.advisor-students-panel {
+  margin-bottom: 24px;
+}
+
+.advisor-student-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.advisor-student-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #1e2025;
+  border: 1px solid #3c5665;
+  min-width: 0;
+}
+
+.advisor-student-card h3 {
+  color: #f1f5f9;
+  font-size: 14px;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.advisor-student-card p {
+  color: #92a4b1;
+  font-size: 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   MENTORING ACTIVITY
+================================ */
+
+.activity-items {
+  margin-top: 22px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #3c5665;
+  color: #b9d1df;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item div {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-item h3 {
+  color: #e2e8f0;
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.activity-item p {
+  color: #92a4b1;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.activity-item strong {
+  color: #f1f5f9;
+  font-size: 18px;
+}
+
+/* ================================
+   MENTORING TIP
+================================ */
+
+.advisor-tip-panel {
+  background: linear-gradient(145deg, #3c5665, #29343d);
+  border: 1px solid #506c7b;
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.advisor-tip-icon {
+  width: 48px;
+  height: 48px;
+  background: #ffffff18;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+  color: #d4e4ed;
+}
+
+.advisor-tip-panel span {
+  color: #b9d1df;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.advisor-tip-panel h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.advisor-tip-panel p {
+  color: #d1dce3;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1100px) {
+  .advisor-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .advisor-main-grid,
+  .advisor-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .advisor-dashboard {
+    padding: 18px;
+  }
+
+  .advisor-header {
+    padding: 25px;
+  }
+
+  .advisor-header h1 {
+    font-size: 24px;
+  }
+
+  .advisor-header-icon {
+    display: none;
+  }
+
+  .advisor-student-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .advisor-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .advisor-panel {
+    padding: 18px;
+  }
+
+  .advisor-appointment-card,
+  .advisor-session-card {
+    padding: 14px;
+  }
+
+  .appointment-actions {
+    flex-direction: column;
+  }
+
+  .appointment-actions button {
+    width: 100%;
+  }
+
+  .advisor-header {
+    padding: 20px;
+  }
+
+  .advisor-header h1 {
+    font-size: 21px;
+  }
+}
